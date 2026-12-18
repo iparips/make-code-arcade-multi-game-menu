@@ -89,6 +89,6 @@ No game changes, so D4 holds for the GitHub game too. A game that never wins wri
 
 - The program sits between the 16 KB bootloader and the 32 KB settings store at the top of the 512 KB flash: settings.cpp:14 sets SETTINGS_SIZE, and line 27 places the store at 512 KB less that size. The image must end at or below 0x78000, the limit pxt's compiler computes too (pxtcompiler.js getFlashUsableEnd).
 - FlashSizeChecker (Bundle, new) reads built/binary.uf2, skips blocks flagged not-main-flash, and takes the highest address written.
-- Jumpy Platformer alone ends at 0x59600: 349,696 bytes from 0x4000. That leaves 125,440 bytes for the other five games' code and the menu.
-- A scratch build of all six games and arcade-mini-menu, wrapped by hand per [3-page-wrapping.md](3-page-wrapping.md), took 460,042 bytes, leaving 31,478. pxt itself stops an image that is too big, with error TS9283.
+- Jumpy Platformer alone ends at 0x59600: 349,696 bytes from 0x4000. That leaves 125,440 bytes for the other four games' code and the menu.
+- A scratch build of all six games and arcade-mini-menu, wrapped by hand per [3-page-wrapping.md](3-page-wrapping.md), took 460,042 bytes, leaving 31,478. Dropping Delivery, per D9, frees about 13,010 more. pxt itself stops an image that is too big, with error TS9283.
 - The check prints the bytes used and free on every build, and fails the build when over.

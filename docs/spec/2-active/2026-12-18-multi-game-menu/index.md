@@ -29,10 +29,10 @@ Several MakeCode Arcade games in one firmware image for the Kitronik ARCADE Max,
 - [1-requirements/5-review.md](1-requirements/5-review.md): the requirements review's findings and outcomes.
 - [2-design/1-prompt.md](2-design/1-prompt.md): the prompt that started the design session. Spent.
 - [2-design/2-design.md](2-design/2-design.md): the design's goal, behaviour change and sequence, spec corrections, and links to its topic files.
-- [2-design/3-page-wrapping.md](2-design/3-page-wrapping.md): how the build wraps a pxt-arcade page, checked against all five at v4.2.2.
+- [2-design/3-page-wrapping.md](2-design/3-page-wrapping.md): how the build wraps a pxt-arcade page, checked against all four the bundle uses at v4.2.2.
 - [2-design/4-bundle.md](2-design/4-bundle.md): repo layout, games.json, the build pipeline, the menu on the device, credits and flash.
 - [2-design/5-interfaces.md](2-design/5-interfaces.md) and [2-design/6-wrap-interfaces.md](2-design/6-wrap-interfaces.md): every new signature.
-- [2-design/7-decisions.md](2-design/7-decisions.md): D8 leaving Minos out to fit in flash, D7 which it superseded, and the design's assumptions.
+- [2-design/7-decisions.md](2-design/7-decisions.md): D9 dropping Delivery, D8 leaving Minos out to fit in flash, D7 which it superseded, and the design's assumptions.
 - [2-design/unit-tests/1-index.md](2-design/unit-tests/1-index.md): the Vitest plan for the bundling script.
   - [2-wrap-renaming.md](2-design/unit-tests/2-wrap-renaming.md): reading a page, renaming assets and kinds.
   - [3-wrap-classifying.md](2-design/unit-tests/3-wrap-classifying.md): sorting statements, typing variables, the fixture test.

@@ -8,14 +8,14 @@ updated: 2026-12-18
 ## Setup
 
 - A Kitronik ARCADE Max, connected by USB to a computer with this repo checked out
-- The bundle built from the games config file listing all six games, and installed with make install
+- The bundle built from the games config file listing all five games, and installed with make install
 
 ### The menu lists every configured game
 
 ```gherkin
 Given the ARCADE Max has just been switched on
 When  the player looks at the screen
-Then  a menu lists Jumpy Platformer, Space Destroyer, Bunny Hop, Ping!, Delivery and Caterpillar, in the config file's order
+Then  a menu lists Jumpy Platformer, Space Destroyer, Bunny Hop, Ping! and Caterpillar, in the config file's order
 ```
 
 ### Picking a game starts it
@@ -42,7 +42,8 @@ Then  the device restarts and the game menu shows
 
 ```gherkin
 Given the player has won Jumpy Platformer with a score of 40
-And   then won Delivery with a higher score
+When  the player then loses Bunny Hop
+Then  Bunny Hop's game over screen does not show 40 as its high score
 When  the player finishes Jumpy Platformer again with a lower score
 Then  its game over screen shows a high score of 40
 ```

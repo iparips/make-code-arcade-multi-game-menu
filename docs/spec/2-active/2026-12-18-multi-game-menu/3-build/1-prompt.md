@@ -8,7 +8,7 @@ updated: 2026-12-18
 Starts the build session for this spec. Paste the block below into a fresh session, or start it with new-agent-tab.
 
 ```text
-Build the spec in docs/spec/2-active/2026-12-18-multi-game-menu: one MakeCode Arcade project for the ARCADE Max that opens on a menu of six games, built by a bundling script from games.json.
+Build the spec in docs/spec/2-active/2026-12-18-multi-game-menu: one MakeCode Arcade project for the ARCADE Max that opens on a menu of five games, built by a bundling script from games.json.
 
 Read up front: index.md, 2-design/2-design.md, 2-design/8-tasks.md, 2-design/7-decisions.md. Read the rest just before the task that needs it:
 - 2-design/3-page-wrapping.md before task 1's spike and tasks 5 to 9

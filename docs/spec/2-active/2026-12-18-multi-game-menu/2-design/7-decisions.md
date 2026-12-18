@@ -7,6 +7,22 @@ updated: 2026-12-18
 
 D numbers run on from the requirements' D1 to D6.
 
+## D9: Is Delivery in the bundle? [resolved 2026-12-18]
+
+### Decision
+
+No. The owner dropped it during the build as too dull to keep. The bundle holds five games, and its fixture pages are the four it wraps.
+
+### Problem
+
+Delivery was one of D1's games. It was also the only page that ends in a win, so the only one besides Jumpy Platformer that saves a high score.
+
+### Consequences
+
+- HighScoreSlots (Bundle) stays: it still stops a page game's game over showing Jumpy Platformer's score as its own.
+- The acceptance check for per-game high scores uses a Bunny Hop loss in place of a Delivery win.
+- Caterpillar alone now exercises the asset renaming in a page, beside Jumpy Platformer's own assets.
+
 ## D8: Which game is left out so the bundle fits in flash? [resolved 2026-12-18]
 
 ### Decision
