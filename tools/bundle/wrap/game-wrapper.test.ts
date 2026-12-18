@@ -93,6 +93,16 @@ describe("GameWrapper", () => {
             expect(outcome).toEqual(new WrapRefused("page@v4.2.2", 1, "namespace Helpers is not a kind namespace"))
         })
 
+        it("returns the type resolver's refusal", () => {
+            const resolver = new HoistedTypeResolver(new Map())
+            const refused = new WrapRefused("page@v4.2.2", 1, "the checker types car as any")
+            vi.spyOn(resolver, "resolve").mockReturnValue(refused)
+
+            const outcome = wrapCode(resolver, "let car = sprites.create(img`.`)")
+
+            expect(outcome).toBe(refused)
+        })
+
         describe.skipIf(!existsSync(PXT_MODULES))("fixture pages at v4.2.2, with pxt_modules installed (run pxt install to include)", () => {
             const library = existsSync(PXT_MODULES) ? PxtModulesReader.read(PXT_MODULES) : new Map<string, string>()
             const wrapper = new GameWrapper(new HoistedTypeResolver(library))

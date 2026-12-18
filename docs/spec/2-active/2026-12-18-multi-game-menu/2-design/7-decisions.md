@@ -7,6 +7,47 @@ updated: 2026-12-18
 
 D numbers run on from the requirements' D1 to D6.
 
+## D10: Does the page wrapping folder split into sub-folders, or stay one folder of 17 files? [open, blocking]
+
+Blocks the pull request. Raised by the build review as Build-2 in [../3-build/4-review.md](../3-build/4-review.md).
+
+### Problem
+
+tools/bundle/wrap/ holds 17 source files beside its index.ts, each one class, as 6-wrap-interfaces.md asks. The code-generation rules cap a package at 10 files, and call for sub-folders by concept once one goes over.
+
+The files fall into clusters that import little outside themselves:
+
+- Renaming: AssetRenamer, RenamedAssets, KindNamespaceRenamer and SourceEdit (Bundle, new)
+- Classifying: StatementClassifier, StatementsClassified and LiteralExpressions (Bundle, new)
+- Reading a page: PxtGalleryPageReader, GalleryPage and the pxt-core loader (Bundle, new)
+
+Scenario: a contributor opens tools/bundle/wrap/ to change how kinds are renamed, and scans 17 peers to find the four that do it.
+
+### Option 1: Split Into renaming/, classifying/ and reading/
+
+Each cluster above moves to a sub-folder of wrap/, bodies byte for byte, with imports updated. wrap/ keeps GameWrapper, GameFileEmitter, GameWrapped, WrapInput, WrapRefused, HoistedTypeResolver and TypesResolved: 7 files. The contributor opens renaming/ and sees the four files at once.
+
+Pros
+- Meets the package limit, and the folder tree shows the five rewriting steps.
+
+Cons
+- 6-wrap-interfaces.md and the unit test plan name every file's path, so both change with it.
+- A move-only commit of 10 files, after the build was reviewed.
+
+### Option 2: Keep One Flat Folder
+
+Nothing moves. The contributor scans the 17 files by name.
+
+Pros
+- No churn, and the design's paths stay right.
+
+Cons
+- Breaks the package limit the rest of the repo is held to, and the folder grows with each new rule.
+
+### Recommendation
+
+Option 1: the clusters already exist in the imports, so the split costs a move and names them.
+
 ## D9: Is Delivery in the bundle? [resolved 2026-12-18]
 
 ### Decision

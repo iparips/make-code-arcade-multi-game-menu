@@ -18,9 +18,9 @@ export class HoistedTypeResolver {
         const declarations = HoistedTypeResolver.findDeclarations(program.getSourceFile(GAME_FILE)!, variables)
         const typeByName = new Map<string, string>()
         for (const declaration of declarations) {
-            const typed = HoistedTypeResolver.findTypeName(checker, declaration)
+            const typed = HoistedTypeResolver.findTypeName(checker, declaration, origin)
             if (typed instanceof WrapRefused) {
-                return new WrapRefused(origin, typed.line, typed.reason)
+                return typed
             }
             typeByName.set(declaration.name.getText(), typed)
         }
@@ -47,15 +47,15 @@ export class HoistedTypeResolver {
             .filter(declaration => variables.includes(declaration.name.getText()))
     }
 
-    // a WrapRefused, with no origin yet, when Static TypeScript cannot spell the type
-    private static findTypeName(checker: ts.TypeChecker, declaration: ts.VariableDeclaration): string | WrapRefused {
+    // a WrapRefused when Static TypeScript cannot spell the type
+    private static findTypeName(checker: ts.TypeChecker, declaration: ts.VariableDeclaration, origin: string): string | WrapRefused {
         if (declaration.type) {
             return declaration.type.getText()
         }
         const type = checker.getBaseTypeOfLiteralType(checker.getTypeAtLocation(declaration.name))
         const reason = HoistedTypeResolver.findUnspellableReason(type, declaration.name.getText())
         const line = declaration.getSourceFile().getLineAndCharacterOfPosition(declaration.getStart()).line + 1
-        return reason ? new WrapRefused("", line, reason) : checker.typeToString(type, undefined, TYPE_FORMAT)
+        return reason ? new WrapRefused(origin, line, reason) : checker.typeToString(type, undefined, TYPE_FORMAT)
     }
 
     // null when the type can be written out

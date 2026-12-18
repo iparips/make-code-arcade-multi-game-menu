@@ -65,6 +65,11 @@ describe("StatementClassifier", () => {
         })
 
         describe("refuses, naming the line", () => {
+            it("for a syntax error the parser reports", () => {
+                expect(classify("info.setScore(0)", "if (score {"))
+                    .toEqual(new WrapRefused("page@v4.2.2", 2, "syntax error: ')' expected."))
+            })
+
             it("for a namespace that is not a kind namespace", () => {
                 expect(classify("let a = 1", "namespace Helpers { export function f() {} }"))
                     .toEqual(new WrapRefused("page@v4.2.2", 2, "namespace Helpers is not a kind namespace"))

@@ -19,10 +19,21 @@ const MODULE_SYNTAX_KINDS = [
 
 export class StatementClassifier {
     static classify(source: ts.SourceFile, namespaceName: string, origin: string): ClassificationOutcome {
-        const refusal = source.statements
+        const refusal = StatementClassifier.buildSyntaxRefusal(source, origin) ?? source.statements
             .map(statement => StatementClassifier.buildRefusal(statement, source, namespaceName, origin))
             .find(refused => refused !== null)
         return refusal ?? StatementClassifier.buildClassified([...source.statements])
+    }
+
+    // null when the parser reports no syntax error
+    private static buildSyntaxRefusal(source: ts.SourceFile, origin: string): WrapRefused | null {
+        const { diagnostics } = ts.transpileModule(source.text, { reportDiagnostics: true, compilerOptions: { noLib: true } })
+        const error = diagnostics?.find(diagnostic => diagnostic.start !== undefined)
+        if (!error) {
+            return null
+        }
+        const line = source.getLineAndCharacterOfPosition(error.start!).line + 1
+        return new WrapRefused(origin, line, `syntax error: ${ts.flattenDiagnosticMessageText(error.messageText, " ")}`)
     }
 
     // null when the statement can be wrapped
