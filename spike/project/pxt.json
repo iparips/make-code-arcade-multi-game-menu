@@ -1,0 +1,25 @@
+{
+    "name": "multi game spike",
+    "dependencies": {
+        "device": "*",
+        "jumpy platformer": "file:../jumpy-platformer",
+        "hw---samd51": "*"
+    },
+    "files": [
+        "caterpillar.assets.g.jres",
+        "caterpillar.assets.g.ts",
+        "caterpillar.game.g.ts",
+        "delivery.assets.g.jres",
+        "delivery.assets.g.ts",
+        "delivery.game.g.ts",
+        "main.ts"
+    ],
+    "targetVersions": {
+        "target": "4.2.2",
+        "targetId": "arcade"
+    },
+    "supportedTargets": [
+        "arcade"
+    ],
+    "preferredEditor": "tsprj"
+}
