@@ -5,7 +5,7 @@ updated: 2026-12-18
 
 # Multi Game Menu Design: Wrap Package Interfaces
 
-tools/bundle/wrap/ (Bundle, new), a whole whose entry is GameWrapper (Bundle, new); tools/bundle/wrap/index.ts names what the rest of the script may import. Every file is new, one class per file, so RenamedAssets, GalleryPage, StatementsClassified, TypesResolved, GameWrapped and WrapRefused each have their own. Blocks run in build order. The rules they implement are in [3-page-wrapping.md](3-page-wrapping.md). ts is the typescript 4.8.3 package.
+tools/bundle/wrap/ (Bundle, new), a whole whose entry is GameWrapper (Bundle, new); tools/bundle/wrap/index.ts names what the rest of the script may import. Every file is new, one class per file, so RenamedAssets, GalleryPage, StatementsClassified, TypesResolved, GameWrapped and WrapRefused each have their own. Per D10, three sub-folders hold the clusters, each with an index.ts naming what wrap/ may import: renaming/ (AssetRenamer, RenamedAssets, KindNamespaceRenamer, SourceEdit), classifying/ (StatementClassifier, StatementsClassified, LiteralExpressions) and reading/ (PxtGalleryPageReader, GalleryPage, the pxt-core loader). Each value class sits beside the class that builds it. Blocks run in build order. The rules they implement are in [3-page-wrapping.md](3-page-wrapping.md). ts is the typescript 4.8.3 package.
 
 tools/bundle/wrap/wrap-input.ts: one game's code as the wrapper takes it.
 
@@ -16,7 +16,7 @@ export class WrapInput {
 export type JresFile = Record<string, unknown> // the jres fence, parsed
 ```
 
-tools/bundle/wrap/pxt-gallery-page-reader.ts: wraps pxt.gallery.parseExampleMarkdown (pxt-core).
+tools/bundle/wrap/reading/pxt-gallery-page-reader.ts: wraps pxt.gallery.parseExampleMarkdown (pxt-core).
 
 ```typescript
 export class PxtGalleryPageReader {
@@ -28,7 +28,7 @@ export class GalleryPage {
 }
 ```
 
-tools/bundle/wrap/asset-renamer.ts: prefixes jres keys and tilemap ids, then rewrites the code's references to them.
+tools/bundle/wrap/renaming/asset-renamer.ts: prefixes jres keys and tilemap ids, then rewrites the code's references to them.
 
 ```typescript
 export class AssetRenamer {
@@ -41,7 +41,7 @@ export class RenamedAssets {
 }
 ```
 
-tools/bundle/wrap/kind-namespace-renamer.ts: finds kind namespaces and rewrites their members and references.
+tools/bundle/wrap/renaming/kind-namespace-renamer.ts: finds kind namespaces and rewrites their members and references.
 
 ```typescript
 export class KindNamespaceRenamer {
@@ -50,7 +50,7 @@ export class KindNamespaceRenamer {
 }
 ```
 
-tools/bundle/wrap/literal-expressions.ts: the literal test in the table in 3-page-wrapping.md.
+tools/bundle/wrap/classifying/literal-expressions.ts: the literal test in the table in 3-page-wrapping.md.
 
 ```typescript
 export class LiteralExpressions {
@@ -58,7 +58,7 @@ export class LiteralExpressions {
 }
 ```
 
-tools/bundle/wrap/source-edit.ts: one replacement placed by the syntax tree.
+tools/bundle/wrap/renaming/source-edit.ts: one replacement placed by the syntax tree.
 
 ```typescript
 export class SourceEdit {
@@ -67,7 +67,7 @@ export class SourceEdit {
 }
 ```
 
-tools/bundle/wrap/statement-classifier.ts: sorts the top-level statements per the table in 3-page-wrapping.md.
+tools/bundle/wrap/classifying/statement-classifier.ts: sorts the top-level statements per the table in 3-page-wrapping.md.
 
 ```typescript
 export class StatementClassifier {

@@ -1,6 +1,6 @@
 import { GalleryPage } from "./gallery-page"
 import { pxtCore } from "./pxt-core"
-import { JresFile, WrapInput } from "./wrap-input"
+import { JresFile, WrapInput } from "../wrap-input"
 
 const TILEMAP_JRES = "tilemap.g.jres"
 const WRAPPABLE_SNIPPETS = ["blocks", "block", "typescript"]

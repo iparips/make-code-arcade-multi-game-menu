@@ -2,7 +2,7 @@ import ts from "typescript"
 import { describe, expect, it } from "vitest"
 import { StatementClassifier } from "./statement-classifier"
 import { StatementsClassified } from "./statements-classified"
-import { WrapRefused } from "./wrap-refused"
+import { WrapRefused } from "../wrap-refused"
 
 function classify(...lines: string[]) {
     const source = ts.createSourceFile("game.ts", lines.join("\n"), ts.ScriptTarget.Latest, true)

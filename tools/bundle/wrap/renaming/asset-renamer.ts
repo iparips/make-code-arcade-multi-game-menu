@@ -1,8 +1,8 @@
 import ts from "typescript"
-import { pxtCore } from "./pxt-core"
+import { pxtCore } from "../reading"
 import { RenamedAssets } from "./renamed-assets"
 import { SourceEdit } from "./source-edit"
-import type { JresFile } from "./wrap-input"
+import type { JresFile } from "../wrap-input"
 
 interface JresEntry { id?: string; displayName?: string; tileset?: string[]; namespace?: string }
 

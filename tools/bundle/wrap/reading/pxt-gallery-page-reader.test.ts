@@ -2,10 +2,10 @@ import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 import { GalleryPage } from "./gallery-page"
 import { PxtGalleryPageReader } from "./pxt-gallery-page-reader"
-import { WrapInput } from "./wrap-input"
+import { WrapInput } from "../wrap-input"
 
 function readFixture(name: string): string {
-    return readFileSync(new URL(`../test-fixtures/pxt-arcade-v4.2.2/${name}.md`, import.meta.url), "utf8")
+    return readFileSync(new URL(`../../test-fixtures/pxt-arcade-v4.2.2/${name}.md`, import.meta.url), "utf8")
 }
 
 describe("PxtGalleryPageReader", () => {

@@ -9,7 +9,7 @@ updated: 2026-12-18
 
 ### classify
 
-Tests in tools/bundle/wrap/statement-classifier.test.ts. One case per row of the table in [3-page-wrapping.md](../3-page-wrapping.md).
+Tests in tools/bundle/wrap/classifying/statement-classifier.test.ts. One case per row of the table in [3-page-wrapping.md](../3-page-wrapping.md).
 
 ```text
 kind namespace

@@ -1,8 +1,8 @@
 import ts from "typescript"
-import { KindNamespaceRenamer } from "./kind-namespace-renamer"
+import { KindNamespaceRenamer } from "../renaming"
 import { LiteralExpressions } from "./literal-expressions"
 import { StatementsClassified } from "./statements-classified"
-import { WrapRefused } from "./wrap-refused"
+import { WrapRefused } from "../wrap-refused"
 
 export type ClassificationOutcome = StatementsClassified | WrapRefused
 

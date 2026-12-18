@@ -7,9 +7,13 @@ updated: 2026-12-18
 
 D numbers run on from the requirements' D1 to D6.
 
-## D10: Does the page wrapping folder split into sub-folders, or stay one folder of 17 files? [open, blocking]
+## D10: Does the page wrapping folder split into sub-folders, or stay one folder of 17 files? [resolved 2026-12-18]
 
-Blocks the pull request. Raised by the build review as Build-2 in [../3-build/4-review.md](../3-build/4-review.md).
+### Decision
+
+Option 1, taking the recommendation. The owner: proceed with it.
+
+Raised by the build review as Build-2 in [../3-build/4-review.md](../3-build/4-review.md).
 
 ### Problem
 
