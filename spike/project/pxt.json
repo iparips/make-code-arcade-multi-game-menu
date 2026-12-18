@@ -3,6 +3,7 @@
     "dependencies": {
         "device": "*",
         "jumpy platformer": "file:../jumpy-platformer",
+        "arcade-mini-menu": "github:riknoll/arcade-mini-menu#v0.1.0",
         "hw---samd51": "*"
     },
     "files": [
