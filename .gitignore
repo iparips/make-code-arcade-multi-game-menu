@@ -5,3 +5,4 @@ generated/
 built/
 pxt_modules/
 .pxt/
+tsconfig.json
