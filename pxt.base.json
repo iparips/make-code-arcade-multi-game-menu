@@ -6,7 +6,13 @@
         "hw---samd51": "*",
         "arcade-mini-menu": "github:riknoll/arcade-mini-menu#v0.1.0"
     },
-    "files": [],
+    "files": [
+        "src/game-entry.ts",
+        "src/high-score-slots.ts",
+        "src/game-menu.ts",
+        "src/game-launcher.ts",
+        "src/main.ts"
+    ],
     "targetVersions": {
         "target": "4.2.2",
         "targetId": "arcade"
