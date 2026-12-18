@@ -13,12 +13,12 @@ Tests in tools/bundle/games-config-reader.test.ts.
 
 ```text
 parse JSON; each entry: id is a camelCase identifier and unique, title non-empty
-source.kind is one of pxt-arcade-page (needs page and tag), github (needs repo), folder (needs path)
+source.kind is one of pxt-arcade-page (needs page and tag) or github (needs repo)
 throw naming the entry's index and id on the first failure
 ```
 
 ```text
-seven valid entries
+six valid entries
   returns them in file order
 github entry without ref
   is valid, with ref left undefined

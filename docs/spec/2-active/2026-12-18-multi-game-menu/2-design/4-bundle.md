@@ -14,7 +14,6 @@ games.json                 # The config file: the games, in menu order
 pxt.base.json              # Hand-kept pxt.json: name, menu files, fixed dependencies
 pxt.json                   # Written by the bundling script; git-ignored
 src/                       # The menu, Static TypeScript, runs on the device
-games/minos/               # The Minos copy: main.ts, custom.ts, pxt.json, LICENSE
 generated/                 # Written by the bundling script; git-ignored
 tools/bundle/              # The bundling script, TypeScript on Node, with its tests
 Makefile, package.json, README.md, THIRD-PARTY-NOTICES
@@ -26,15 +25,14 @@ Makefile, package.json, README.md, THIRD-PARTY-NOTICES
 {
   "games": [
     { "id": "jumpyPlatformer", "title": "Jumpy Platformer", "source": { "kind": "github", "repo": "iparips/make-code-arcade-jumpy-platformer", "ref": "v1.1.0" } },
-    { "id": "spaceDestroyer", "title": "Space Destroyer", "source": { "kind": "pxt-arcade-page", "page": "blocks-games/space-destroyer", "tag": "v4.2.2" } },
-    { "id": "minos", "title": "Minos", "source": { "kind": "folder", "path": "games/minos" } }
+    { "id": "spaceDestroyer", "title": "Space Destroyer", "source": { "kind": "pxt-arcade-page", "page": "blocks-games/space-destroyer", "tag": "v4.2.2" } }
   ]
 }
 ```
 
 - id is a camelCase identifier, unique in the file. It names the game's namespace, JumpyPlatformer, its asset and kind prefix, jumpyPlatformer_, and its high score key.
 - ref is optional, per D5. Without it the script reads the default branch's head commit with git ls-remote and pins that commit, so pxt cannot pick a release tag in its place.
-- A pxt-arcade page entry always names its tag, per D6.
+- A pxt-arcade page entry always names its tag, per D6. Every game comes from a page or a GitHub repo.
 
 ## Build Pipeline
 
@@ -42,7 +40,6 @@ Makefile, package.json, README.md, THIRD-PARTY-NOTICES
 flowchart LR
     Config["games.json [Bundle]"] --> Script["BundleCommand [Bundle, new]"]
     Pages["Docs Pages At A Tag [microsoft/pxt-arcade]"] --> Script
-    Folder["games/minos [Bundle, new]"] --> Script
     Script --> PxtJson["pxt.json [Bundle, new]"]
     PxtJson --> Install["pxt install [pxt CLI]"]
     Install --> Modules["pxt_modules [pxt CLI]"]
@@ -61,7 +58,7 @@ Arrows: data flow (direction data moves).
 
 ## What pxt.json Lists
 
-- Dependencies: pxt.base.json's own (device, hw---samd51, arcade-mini-menu at v0.1.0), each page's package fence, each folder game's pxt.json dependencies, and each GitHub game as `github:<repo>#<ref>`.
+- Dependencies: pxt.base.json's own (device, hw---samd51, arcade-mini-menu at v0.1.0), each page's package fence, and each GitHub game as `github:<repo>#<ref>`.
 - Files, in this order: each game's assets.g.jres and assets.g.ts, each game's game.g.ts, generated/games.g.ts, then pxt.base.json's menu files with src/main.ts last.
 - The project name stays "multi game menu". settings (Arcade library) wipes saved data when the program name changes, so a renamed project loses its high scores.
 
@@ -80,23 +77,18 @@ Arcade's game over saves only on a win, and only under "high-score" (pxt_modules
 1. On launch: write "last-game" as the game's id. Copy "high-score:<id>" into "high-score", or remove "high-score" when the game has none.
 2. On the next start-up: if "last-game" is set, copy "high-score" into "high-score:<id>", then remove both keys.
 
-No game changes, so D4 holds for the GitHub game and the folder game alike. A game that never wins writes nothing, as it does alone.
-
-## The Minos Copy
-
-- games/minos holds main.ts, custom.ts and pxt.json, byte for byte from ../minos at commit 07228cb (version 1.2.0). test.ts stays behind.
-- games/minos/LICENSE holds the MIT text and "Copyright 2019 Robo Technical Group LLC" from its README, since upstream has no LICENSE file. A README beside it links the upstream repo and commit.
-- The script wraps it as a page, per D7: its .ts files in pxt.json order, its dependency pxt-arcade-info-screens#v1.0.8 merged into the bundle's.
+No game changes, so D4 holds for the GitHub game too. A game that never wins writes nothing, as it does alone.
 
 ## Credits
 
 - README gains a Credits section: each game and extension, its copyright holder, and its source link at the pinned tag or commit.
-- THIRD-PARTY-NOTICES holds the MIT text once per holder: Microsoft Corporation, Robo Technical Group LLC (Minos and pxt-arcade-info-screens), Richard Knoll (arcade-mini-menu).
+- THIRD-PARTY-NOTICES holds the MIT text once per holder: Microsoft Corporation and Richard Knoll (arcade-mini-menu).
 - Both are kept by hand. A games.json change that adds a holder updates them in the same commit.
 
 ## Fitting In Flash
 
 - The program sits between the 16 KB bootloader and the 32 KB settings store at the top of the 512 KB flash: settings.cpp:14 sets SETTINGS_SIZE, and line 27 places the store at 512 KB less that size. The image must end at or below 0x78000, the limit pxt's compiler computes too (pxtcompiler.js getFlashUsableEnd).
 - FlashSizeChecker (Bundle, new) reads built/binary.uf2, skips blocks flagged not-main-flash, and takes the highest address written.
-- Jumpy Platformer alone ends at 0x59600: 349,696 bytes from 0x4000. That leaves 125,440 bytes for the other six games' code and the menu.
+- Jumpy Platformer alone ends at 0x59600: 349,696 bytes from 0x4000. That leaves 125,440 bytes for the other five games' code and the menu.
+- A scratch build of all six games and arcade-mini-menu, wrapped by hand per [3-page-wrapping.md](3-page-wrapping.md), took 460,042 bytes, leaving 31,478. pxt itself stops an image that is too big, with error TS9283.
 - The check prints the bytes used and free on every build, and fails the build when over.

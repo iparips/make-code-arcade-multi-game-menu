@@ -8,14 +8,14 @@ updated: 2026-12-18
 ## Setup
 
 - A Kitronik ARCADE Max, connected by USB to a computer with this repo checked out
-- The bundle built from the games config file listing all seven games, and installed with make install
+- The bundle built from the games config file listing all six games, and installed with make install
 
 ### The menu lists every configured game
 
 ```gherkin
 Given the ARCADE Max has just been switched on
 When  the player looks at the screen
-Then  a menu lists Jumpy Platformer, Space Destroyer, Bunny Hop, Ping!, Delivery, Caterpillar and Minos, in the config file's order
+Then  a menu lists Jumpy Platformer, Space Destroyer, Bunny Hop, Ping!, Delivery and Caterpillar, in the config file's order
 ```
 
 ### Picking a game starts it
@@ -52,7 +52,7 @@ Then  its game over screen shows a high score of 40
 ```gherkin
 Given the Ping! entry is removed from the games config file
 When  the owner rebuilds and installs the bundle
-Then  the menu lists six games and no Ping!
+Then  the menu lists five games and no Ping!
 ```
 
 ### Every game is credited
@@ -61,5 +61,5 @@ Then  the menu lists six games and no Ping!
 Given each game repo and this repo
 When  the owner opens its LICENSE file and README
 Then  each names the original game's copyright holder and links its source
-And   this repo's THIRD-PARTY-NOTICES file holds the MIT text for Microsoft, Robo Technical Group and Richard Knoll
+And   this repo's THIRD-PARTY-NOTICES file holds the MIT text for Microsoft and Richard Knoll
 ```

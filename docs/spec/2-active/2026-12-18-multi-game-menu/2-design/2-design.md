@@ -25,7 +25,7 @@ One MakeCode Arcade project for the ARCADE Max that opens on a menu of the games
 |---------------------|---------------------------------------------------------|-----------------------------------------------------------------------|
 | Power-on            | The installed game's top-level code runs                | A menu lists the configured games, in config order                    |
 | Switching games     | A computer, a cable, double reset and a new UF2         | Menu button, then Quit to menu, or the reset button                   |
-| Game code source    | Each game's own project                                 | Pages at a pxt-arcade tag, a GitHub repo at a ref, a folder here      |
+| Game code source    | Each game's own project                                 | Pages at a pxt-arcade tag, or a GitHub repo at a ref                  |
 | High score          | One "high-score" key per image                          | One per game, moved in and out of "high-score" by the menu            |
 | Building            | pxt build --hw samd51                                   | make install: bundling script, pxt build, flash check, copy           |
 | A page that changes | Nothing, since nothing reads it                         | The build wraps it or stops, naming the line it cannot wrap           |
@@ -73,10 +73,10 @@ Green: calls the change adds.
 ## Topic Files
 
 - [3-page-wrapping.md](3-page-wrapping.md): the rewrite D6 needs, checked against all five pages at v4.2.2.
-- [4-bundle.md](4-bundle.md): repo layout, games.json, the pipeline, the menu on the device, the Minos copy, credits and flash.
+- [4-bundle.md](4-bundle.md): repo layout, games.json, the pipeline, the menu on the device, credits and flash.
 - [9-jumpy-platformer.md](9-jumpy-platformer.md): Jumpy Platformer's repo change and the replacement text for its docs.
 - [5-interfaces.md](5-interfaces.md) and [6-wrap-interfaces.md](6-wrap-interfaces.md): every new signature.
-- [7-decisions.md](7-decisions.md): D7, and the assumptions the design rests on.
+- [7-decisions.md](7-decisions.md): D8 leaving Minos out to fit in flash, D7 which it superseded, and the assumptions.
 - [unit-tests/1-index.md](unit-tests/1-index.md): the Vitest plan for the bundling script.
 - [8-tasks.md](8-tasks.md): the build order.
 
@@ -102,7 +102,6 @@ The verified claims held: a dependency's test.ts is not compiled, game over save
 - Requirements: [../1-requirements/2-requirements.md](../1-requirements/2-requirements.md), decisions D1 to D6 under [../1-requirements/decisions/1-index.md](../1-requirements/decisions/1-index.md).
 - microsoft/pxt-arcade at tag v4.2.2, commit 1a039b5: docs/blocks-games/space-destroyer.md, bunny-hop.md; docs/javascript-games/ping.md, delivery.md, caterpillar.md.
 - ../jumpy-platformer/src/main.ts:1-32, the start-up code that moves; ../jumpy-platformer/test.ts:1; ../jumpy-platformer/pxt.json:9-38, its files list; docs/developer/architecture/1-overview.md:11, 26 and 63 and 3-runtime.md:3, 9, 12 and 16, the docs that go stale.
-- ../minos/main.ts:227-420, its top-level statements; ../minos/pxt.json:6-15.
 - Arcade game library, under pxt_modules/game: info.ts:293-300 info.saveHighScore; game.ts:387-447 game._gameOverImpl; systemmenu.ts:378 scene.systemMenu.addEntry; assetTemplates.ts:63-80 helpers._getFactoryInstance.
 - Arcade settings library, under pxt_modules/settings: settings.ts:32-52 the scope wipe on a new program name; settings.cpp:14 and 27 the 32 KB store at the top of flash.
 - pxt-core 13.3.3 built/pxtlib.js: 10295 pxt.gallery.parseExampleMarkdown, 21673 pxt.emitTilemapsFromJRes, 17235 Package.getFiles, 17391 Package.getJRes; built/pxtcompiler.js: 12395 nested function capture, 17034 getFlashUsableEnd; built/pxt.js:1369, the bundled TypeScript 2.6.1.

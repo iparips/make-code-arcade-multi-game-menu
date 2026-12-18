@@ -77,8 +77,8 @@ kind namespace and an enum
   emits the kind namespace above the game namespace, and the enum inside it
 classifier refuses
   returns its WrapRefused without typing anything
-fixture pages at v4.2.2, and games/minos, with pxt_modules installed
-  wraps each of the six
+fixture pages at v4.2.2, with pxt_modules installed
+  wraps each of the five
   each generated game file has no diagnostics of its own under the TypeScript checker, with pxt_modules as its library
   ignores diagnostics inside pxt_modules, which TypeScript 4.8 reports in the libraries themselves
 ```

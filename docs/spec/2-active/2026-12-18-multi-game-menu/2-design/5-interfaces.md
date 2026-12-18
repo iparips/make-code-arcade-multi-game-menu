@@ -16,10 +16,9 @@ tools/bundle/games-config.ts: the config file's shape. A wire format, so interfa
 ```typescript
 export interface GamesConfig { games: GameConfigEntry[] }
 export interface GameConfigEntry { id: string; title: string; source: GameSource }
-export type GameSource = PxtArcadePageSource | GitHubRepoSource | FolderSource
+export type GameSource = PxtArcadePageSource | GitHubRepoSource
 export interface PxtArcadePageSource { kind: "pxt-arcade-page"; page: string; tag: string }
 export interface GitHubRepoSource { kind: "github"; repo: string; ref?: string }
-export interface FolderSource { kind: "folder"; path: string }
 ```
 
 tools/bundle/games-config-reader.ts: parses and validates games.json, throwing a message that names the entry.
@@ -36,10 +35,6 @@ tools/bundle/game-source-fetcher.ts: the only file that reaches the network or t
 export class GameSourceFetcher {
   static fetchPage(source: PxtArcadePageSource): Promise<string> {} // raw markdown at the tag
   static pinGitHubRef(source: GitHubRepoSource): Promise<string> {} // ref, or the default branch's head commit
-  static readFolder(repoRoot: string, source: FolderSource): FolderGame {}
-}
-export class FolderGame {
-  constructor(readonly code: string, readonly dependencies: Record<string, string>) {}
 }
 ```
 
@@ -78,7 +73,7 @@ export class BundleCommand {
 }
 ```
 
-BundleCommand.bundle builds each WrapInput (Bundle, new). A page's comes from PxtGalleryPageReader.read with origin `microsoft/pxt-arcade@<tag>:docs/<page>.md`. The folder game's is `new WrapInput(id, "<path>", folderGame.code, null)`, with the folder's path as its origin.
+BundleCommand.bundle builds each WrapInput (Bundle, new). A page's comes from PxtGalleryPageReader.read with origin `microsoft/pxt-arcade@<tag>:docs/<page>.md`.
 
 ## Menu On The Device
 

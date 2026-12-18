@@ -5,7 +5,7 @@ updated: 2026-12-18
 
 # Multi Game Menu Design: Wrapping A pxt-arcade Page
 
-How the bundling script (Bundle, new) turns one microsoft/pxt-arcade docs page into a game the menu can start, per D6. Minos takes the same path from its folder, per D7 in [7-decisions.md](7-decisions.md). Signatures are in [5-interfaces.md](5-interfaces.md).
+How the bundling script (Bundle, new) turns one microsoft/pxt-arcade docs page into a game the menu can start, per D6. Signatures are in [5-interfaces.md](5-interfaces.md).
 
 ## The Five Pages At v4.2.2
 

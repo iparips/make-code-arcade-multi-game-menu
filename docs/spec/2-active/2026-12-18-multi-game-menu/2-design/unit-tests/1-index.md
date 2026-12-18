@@ -8,7 +8,7 @@ updated: 2026-12-18
 The test plan for the bundling script, the only code with a runner.
 
 - [2-wrap-renaming.md](2-wrap-renaming.md) - reading a page, renaming its assets and kinds
-- [3-wrap-classifying.md](3-wrap-classifying.md) - sorting statements, typing variables, and the fixture test over all five pages and Minos
+- [3-wrap-classifying.md](3-wrap-classifying.md) - sorting statements, typing variables, and the fixture test over all five pages
 - [4-bundle-script.md](4-bundle-script.md) - config, pxt.json, registry and flash check
 
 ## Runner And Layout

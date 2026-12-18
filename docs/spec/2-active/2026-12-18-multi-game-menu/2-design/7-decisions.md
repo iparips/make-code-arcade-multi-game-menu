@@ -7,11 +7,57 @@ updated: 2026-12-18
 
 D numbers run on from the requirements' D1 to D6.
 
+## D8: Which game is left out so the bundle fits in flash? [resolved 2026-12-18]
+
+### Decision
+
+Option 3, Minos. The user chose it. The first bundle holds six games, keeps arcade-mini-menu, and builds to 460,042 bytes, leaving 31,478.
+
+### Problem
+
+A scratch build of all seven games and arcade-mini-menu, wrapped by hand as the design specifies, fails: pxt reports "program too big by 23376 bytes". pxt allows 491,520 bytes, which is 512 KB less the 32 KB settings store.
+
+Rebuilding with one item left out gave each one's cost: Minos 54,854 bytes with its info-screens extension, Jumpy Platformer 49,104, arcade-mini-menu 39,480, Bunny Hop 28,468 with the animation extension, Delivery 13,010.
+
+### Option 1: A Hand-Written Menu In Place Of arcade-mini-menu
+
+All seven games, with a plain text menu of a few KB. About 12 KB would stay free.
+
+Pros
+- Every game the requirements named ships.
+
+Cons
+- One more class to write and style, and little room for an eighth game.
+
+### Option 2: Leave Out Bunny Hop
+
+Six games and arcade-mini-menu, about 5 KB free.
+
+Pros
+- Keeps Minos, the largest game.
+
+Cons
+- The thinnest margin of the three.
+
+### Option 3: Leave Out Minos
+
+Six games and arcade-mini-menu, 31,478 bytes free. Minos's copy, the folder source kind and Robo Technical Group's credit all go.
+
+Pros
+- The widest margin, and a simpler build with two source kinds.
+
+Cons
+- Minos, which D1 added, is not playable from the menu.
+
+### Recommendation
+
+Option 1 kept every game. The user preferred the larger margin and the ready-made menu of Option 3.
+
 ## D7: Is the Minos copy edited by hand, or kept as it is and wrapped by the build? [resolved 2026-12-18]
 
 ### Decision
 
-Option 1. The user took the recommendation: games/minos is a byte-for-byte copy, and the build wraps it as it wraps a page.
+Option 1, taking the recommendation, then superseded the same day by D8, which leaves Minos out. Kept for the record.
 
 ### Problem
 
