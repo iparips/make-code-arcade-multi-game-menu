@@ -55,6 +55,7 @@ Arrows: data flow (direction data moves).
 - The script writes pxt.json twice: first with the dependencies, so pxt install fetches the libraries the type checker reads, then with the generated files added.
 - It wraps every game before writing anything, so a refusal leaves the last good build in place.
 - make bundle runs the script, make build adds pxt build and the flash check, and make install copies the UF2 to the device as Jumpy Platformer's Makefile does.
+- make setup runs npm install, then pxt target arcade, since npm install removes the node_modules/pxtcli.json pxt needs.
 
 ## What pxt.json Lists
 
@@ -90,5 +91,5 @@ No game changes, so D4 holds for the GitHub game too. A game that never wins wri
 - The program sits between the 16 KB bootloader and the 32 KB settings store at the top of the 512 KB flash: settings.cpp:14 sets SETTINGS_SIZE, and line 27 places the store at 512 KB less that size. The image must end at or below 0x78000, the limit pxt's compiler computes too (pxtcompiler.js getFlashUsableEnd).
 - FlashSizeChecker (Bundle, new) reads built/binary.uf2, skips blocks flagged not-main-flash, and takes the highest address written.
 - Jumpy Platformer alone ends at 0x59600: 349,696 bytes from 0x4000. That leaves 125,440 bytes for the other four games' code and the menu.
-- A scratch build of all six games and arcade-mini-menu, wrapped by hand per [3-page-wrapping.md](3-page-wrapping.md), took 460,042 bytes, leaving 31,478. Dropping Delivery, per D9, frees about 13,010 more. pxt itself stops an image that is too big, with error TS9283.
+- A scratch build of all six games and arcade-mini-menu, wrapped by hand per [3-page-wrapping.md](3-page-wrapping.md), took 460,042 bytes, leaving 31,478. The five-game bundle with the menu builds to 434,944 bytes from 0x4000, leaving 40,192. pxt itself stops an image that is too big, with error TS9283.
 - The check prints the bytes used and free on every build, and fails the build when over.

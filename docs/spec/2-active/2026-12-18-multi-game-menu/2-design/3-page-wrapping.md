@@ -75,7 +75,7 @@ A kind namespace is a top-level namespace whose every member is `export const X 
 
 ### The checker names each type
 
-HoistedTypeResolver (Bundle, new) builds a TypeScript program from the renamed page, the game's asset code, and every .ts and .d.ts file listed by the packages under pxt_modules. It takes the declared type of each split variable, widens a literal type to its base, and writes it with TypeChecker.typeToString (TypeScript). car becomes Sprite, direction becomes Direction.
+HoistedTypeResolver (Bundle, new) builds a TypeScript program from the renamed page, the game's asset code, and every .ts and .d.ts file listed by the packages under pxt_modules. It takes the declared type of each split variable, widens a literal type to its base, and writes it with TypeChecker.typeToString (TypeScript), fully qualified, so an inferred info.PlayerInfo keeps its namespace. car becomes Sprite, direction becomes Direction.
 
 ## When A Page Will Not Wrap
 

@@ -5,7 +5,7 @@ updated: 2026-12-18
 
 # Multi Game Menu Design: Wrap Package Interfaces
 
-tools/bundle/wrap/ (Bundle, new), a whole whose entry is GameWrapper (Bundle, new). Every file is new; blocks run in build order. The rules they implement are in [3-page-wrapping.md](3-page-wrapping.md). ts is the typescript 4.8.3 package.
+tools/bundle/wrap/ (Bundle, new), a whole whose entry is GameWrapper (Bundle, new); tools/bundle/wrap/index.ts names what the rest of the script may import. Every file is new, one class per file, so RenamedAssets, GalleryPage, StatementsClassified, TypesResolved, GameWrapped and WrapRefused each have their own. Blocks run in build order. The rules they implement are in [3-page-wrapping.md](3-page-wrapping.md). ts is the typescript 4.8.3 package.
 
 tools/bundle/wrap/wrap-input.ts: one game's code as the wrapper takes it.
 
@@ -46,6 +46,15 @@ tools/bundle/wrap/kind-namespace-renamer.ts: finds kind namespaces and rewrites 
 ```typescript
 export class KindNamespaceRenamer {
   static rewrite(source: ts.SourceFile, prefix: string): SourceEdit[] {}
+  static isKindNamespace(statement: ts.Statement): statement is ts.ModuleDeclaration {} // StatementClassifier reads it too
+}
+```
+
+tools/bundle/wrap/literal-expressions.ts: the literal test in the table in 3-page-wrapping.md.
+
+```typescript
+export class LiteralExpressions {
+  static isLiteral(expression: ts.Expression): boolean {}
 }
 ```
 
@@ -91,6 +100,11 @@ tools/bundle/wrap/game-wrapper.ts: the entry; runs the five steps and builds the
 export class GameWrapper {
   constructor(private readonly typeResolver: HoistedTypeResolver) {}
   wrap(input: WrapInput): WrapOutcome {}
+  static buildNamespaceName(gameId: string): string {} // jumpyPlatformer -> JumpyPlatformer; GamesRegistryBuilder reads it too
+}
+// tools/bundle/wrap/game-file-emitter.ts: writes the kind namespaces, then the game namespace with start()
+export class GameFileEmitter {
+  static emit(namespaceName: string, classified: StatementsClassified, typeByName: Map<string, string>): string {}
 }
 export type WrapOutcome = GameWrapped | WrapRefused
 export class GameWrapped {
