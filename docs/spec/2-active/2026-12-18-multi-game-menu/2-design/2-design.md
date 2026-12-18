@@ -72,11 +72,11 @@ Green: calls the change adds.
 
 ## Topic Files
 
-- [3-page-wrapping.md](3-page-wrapping.md): the rewrite D6 needs, checked against all five pages at v4.2.2.
+- [3-page-wrapping.md](3-page-wrapping.md): the rewrite D6 needs, checked against all four pages at v4.2.2.
 - [4-bundle.md](4-bundle.md): repo layout, games.json, the pipeline, the menu on the device, credits and flash.
 - [9-jumpy-platformer.md](9-jumpy-platformer.md): Jumpy Platformer's repo change and the replacement text for its docs.
 - [5-interfaces.md](5-interfaces.md) and [6-wrap-interfaces.md](6-wrap-interfaces.md): every new signature.
-- [7-decisions.md](7-decisions.md): D8 leaving Minos out to fit in flash, D7 which it superseded, and the assumptions.
+- [7-decisions.md](7-decisions.md): D9 dropping Delivery, D8 leaving Minos out to fit in flash, D7 which it superseded, and the assumptions.
 - [unit-tests/1-index.md](unit-tests/1-index.md): the Vitest plan for the bundling script.
 - [8-tasks.md](8-tasks.md): the build order.
 
@@ -84,7 +84,7 @@ Green: calls the change adds.
 
 The requirements were wrong or silent about the code in three places, each fixed in the requirements files on 2026-12-18:
 
-- Delivery's and Caterpillar's pages carry a jres fence besides their code. Both name a tilemap level and a tile myTiles.tile1, as Jumpy Platformer does, so the build renames assets.
+- Caterpillar's page carries a jres fence besides its code. It names a tilemap level and a tile myTiles.tile1, as Jumpy Platformer does, so the build renames assets.
 - pxt build alone cannot build the bundle, since the pages are fetched and wrapped first. make install runs the bundling script before it.
 - The settings store, which keeps high scores, takes the top 32 KB of flash. The bundle has 464 KB, not 496 KB.
 
@@ -100,7 +100,7 @@ The verified claims held: a dependency's test.ts is not compiled, game over save
 ## References
 
 - Requirements: [../1-requirements/2-requirements.md](../1-requirements/2-requirements.md), decisions D1 to D6 under [../1-requirements/decisions/1-index.md](../1-requirements/decisions/1-index.md).
-- microsoft/pxt-arcade at tag v4.2.2, commit 1a039b5: docs/blocks-games/space-destroyer.md, bunny-hop.md; docs/javascript-games/ping.md, delivery.md, caterpillar.md.
+- microsoft/pxt-arcade at tag v4.2.2, commit 1a039b5: docs/blocks-games/space-destroyer.md, bunny-hop.md; docs/javascript-games/ping.md, caterpillar.md.
 - ../jumpy-platformer/src/main.ts:1-32, the start-up code that moves; ../jumpy-platformer/test.ts:1; ../jumpy-platformer/pxt.json:9-38, its files list; docs/developer/architecture/1-overview.md:11, 26 and 63 and 3-runtime.md:3, 9, 12 and 16, the docs that go stale.
 - Arcade game library, under pxt_modules/game: info.ts:293-300 info.saveHighScore; game.ts:387-447 game._gameOverImpl; systemmenu.ts:378 scene.systemMenu.addEntry; assetTemplates.ts:63-80 helpers._getFactoryInstance.
 - Arcade settings library, under pxt_modules/settings: settings.ts:32-52 the scope wipe on a new program name; settings.cpp:14 and 27 the 32 KB store at the top of flash.

@@ -9,7 +9,7 @@ updated: 2026-12-18
 
 ### read
 
-Tests in tools/bundle/wrap/pxt-gallery-page-reader.test.ts.
+Tests in tools/bundle/wrap/reading/pxt-gallery-page-reader.test.ts.
 
 ```text
 fences = pxt.gallery.parseExampleMarkdown(markdown)
@@ -32,7 +32,7 @@ page with no fence
 
 ### renameJres
 
-Tests in tools/bundle/wrap/asset-renamer.test.ts.
+Tests in tools/bundle/wrap/renaming/asset-renamer.test.ts.
 
 ```text
 for each key except "*": newKey = prefix + key; rename displayName the same way
@@ -80,7 +80,7 @@ myTiles.tile9, not in the jres
 
 ### rewrite
 
-Tests in tools/bundle/wrap/kind-namespace-renamer.test.ts.
+Tests in tools/bundle/wrap/renaming/kind-namespace-renamer.test.ts.
 
 ```text
 namespace SpriteKind { export const Tail = SpriteKind.create() } and SpriteKind.Tail in a handler
@@ -95,7 +95,7 @@ namespace holding anything but export const X = N.create()
 
 ### applyAll
 
-Tests in tools/bundle/wrap/source-edit.test.ts.
+Tests in tools/bundle/wrap/renaming/source-edit.test.ts.
 
 ```text
 edits out of order

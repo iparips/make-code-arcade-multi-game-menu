@@ -7,7 +7,7 @@ updated: 2026-12-18
 
 How the bundling script (Bundle, new) turns one microsoft/pxt-arcade docs page into a game the menu can start, per D6. Signatures are in [5-interfaces.md](5-interfaces.md).
 
-## The Five Pages At v4.2.2
+## The Four Pages At v4.2.2
 
 Read 2026-12-18 from raw.githubusercontent.com/microsoft/pxt-arcade/v4.2.2/docs.
 
@@ -16,14 +16,13 @@ Read 2026-12-18 from raw.githubusercontent.com/microsoft/pxt-arcade/v4.2.2/docs.
 | blocks-games/space-destroyer  | blocks                     | none                | none                        | none: every global is annotated     |
 | blocks-games/bunny-hop        | blocks, package: animation | SpriteKind.Obstacle | none                        | bunny, gravity                      |
 | javascript-games/ping         | typescript                 | none                | none                        | playerOne, playerTwo, and three lets |
-| javascript-games/delivery     | typescript, jres           | SpriteKind.Object   | 6 tiles, tilemap level      | car                                 |
 | javascript-games/caterpillar  | typescript, jres           | SpriteKind.Tail     | 2 tiles, tilemap level      | caterpillarHead, and five lets      |
 
-Every page wraps under the rules below. The fixture test in [unit-tests/3-wrap-classifying.md](unit-tests/3-wrap-classifying.md) holds that claim against copies of all five.
+Every page wraps under the rules below. The fixture test in [unit-tests/3-wrap-classifying.md](unit-tests/3-wrap-classifying.md) holds that claim against copies of all four.
 
 ## Why Declarations Stay Global
 
-Delivery registers its controller handlers on lines 7 to 141 and declares car, which they move, on line 150. Bunny Hop does the same with bunny. Top-level variables are globals in pxt, so a handler that runs later reads the value set later.
+Bunny Hop registers controller handlers that move bunny before the line that declares it. Top-level variables are globals in pxt, so a handler that runs later reads the value set later.
 
 Inside a function they would be locals captured by closures. pxt defines a nested function only once the last local it captures is declared (pxtcompiler.js:12395-12416), so its handling of a closure built before its local exists differs from JavaScript's. Keeping every variable and function at the game's namespace level keeps the page's own semantics, with nothing to prove.
 
@@ -43,7 +42,7 @@ Inside a function they would be locals captured by closures. pxt defines a neste
 
 ### Asset names clash at runtime
 
-Delivery, Caterpillar and Jumpy Platformer each name a tilemap level and tiles myTiles.tile1. Two `namespace myTiles` blocks declaring tile1 fail to compile. Worse, tilemap\`level\` is looked up at runtime by helpers._getFactoryInstance (Arcade game library), which returns the first registered factory that knows the name, so every game would load one game's level.
+Caterpillar and Jumpy Platformer each name a tilemap level and a tile myTiles.tile1. Two `namespace myTiles` blocks declaring tile1 fail to compile. Worse, tilemap\`level\` is looked up at runtime by helpers._getFactoryInstance (Arcade game library), which returns the first registered factory that knows the name, so every game would load one game's level.
 
 | Reference in the page | Becomes                          |
 |-----------------------|----------------------------------|
@@ -76,7 +75,7 @@ A kind namespace is a top-level namespace whose every member is `export const X 
 
 ### The checker names each type
 
-HoistedTypeResolver (Bundle, new) builds a TypeScript program from the renamed page, the game's asset code, and every .ts and .d.ts file listed by the packages under pxt_modules. It takes the declared type of each split variable, widens a literal type to its base, and writes it with TypeChecker.typeToString (TypeScript). car becomes Sprite, direction becomes Direction.
+HoistedTypeResolver (Bundle, new) builds a TypeScript program from the renamed page, the game's asset code, and every .ts and .d.ts file listed by the packages under pxt_modules. It takes the declared type of each split variable, widens a literal type to its base, and writes it with TypeChecker.typeToString (TypeScript), fully qualified, so an inferred info.PlayerInfo keeps its namespace. car becomes Sprite, direction becomes Direction.
 
 ## When A Page Will Not Wrap
 

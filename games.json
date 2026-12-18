@@ -1,0 +1,9 @@
+{
+    "games": [
+        { "id": "jumpyPlatformer", "title": "Jumpy Platformer", "source": { "kind": "github", "repo": "iparips/make-code-arcade-jumpy-platformer", "ref": "v1.1.0" } },
+        { "id": "spaceDestroyer", "title": "Space Destroyer", "source": { "kind": "pxt-arcade-page", "page": "blocks-games/space-destroyer", "tag": "v4.2.2" } },
+        { "id": "bunnyHop", "title": "Bunny Hop", "source": { "kind": "pxt-arcade-page", "page": "blocks-games/bunny-hop", "tag": "v4.2.2" } },
+        { "id": "ping", "title": "Ping!", "source": { "kind": "pxt-arcade-page", "page": "javascript-games/ping", "tag": "v4.2.2" } },
+        { "id": "caterpillar", "title": "Caterpillar", "source": { "kind": "pxt-arcade-page", "page": "javascript-games/caterpillar", "tag": "v4.2.2" } }
+    ]
+}

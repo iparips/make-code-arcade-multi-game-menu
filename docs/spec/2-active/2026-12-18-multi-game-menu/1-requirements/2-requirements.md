@@ -14,9 +14,9 @@ The Kitronik ARCADE Max holds one MakeCode Arcade game at a time. To switch game
 - One firmware image for the ARCADE Max that holds several games and opens on a menu listing them.
 - The player picks a game with the D-pad and A, and the chosen game starts.
 - From any running game, the menu button's system menu offers "Quit to menu", which returns to the game menu, per D3 in [decisions/1-index.md](decisions/1-index.md). The reset button also returns to it.
-- The first bundle holds six games: Jumpy Platformer, Space Destroyer, Bunny Hop, Ping!, Delivery and Caterpillar, per D1. Minos is left out to fit in flash, per D8 in [../2-design/7-decisions.md](../2-design/7-decisions.md).
+- The first bundle holds five games: Jumpy Platformer, Space Destroyer, Bunny Hop, Ping! and Caterpillar, per D1. Minos is left out to fit in flash, per D8, and Delivery at the owner's choice, per D9, both in [../2-design/7-decisions.md](../2-design/7-decisions.md).
 - The build pulls each game's code from its source at build time, per D2 and D6. Every source is one of two kinds:
-  - a microsoft/pxt-arcade docs page at a release tag, for Space Destroyer, Bunny Hop, Ping!, Delivery and Caterpillar. The build moves the page's top-level code into a start function the menu calls, and takes its jres and package fences, renaming assets so no two games share one.
+  - a microsoft/pxt-arcade docs page at a release tag, for Space Destroyer, Bunny Hop, Ping! and Caterpillar. The build moves the page's top-level code into a start function the menu calls, and takes its jres and package fences, renaming assets so no two games share one.
   - a GitHub repo, for Jumpy Platformer in the owner's own repo. That repo changes: its start-up code moves from src/main.ts into a start method, called from test.ts so it runs only when the repo is built alone, per D2.
 - One config file in this repo lists the games a build includes, in menu order. Each entry names the game and its source. A pxt-arcade page entry names the release tag, such as v4.2.2. A GitHub repo entry may carry an optional tag or commit, such as #v1.0.0, and without one the build takes the default branch, per D5.
 - A build includes exactly the games the config file lists. Removing an entry and rebuilding drops that game from the menu and the image.

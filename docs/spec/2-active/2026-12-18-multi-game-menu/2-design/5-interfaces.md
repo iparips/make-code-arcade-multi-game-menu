@@ -64,7 +64,29 @@ export class FitsInFlash { readonly kind = "fits" as const; constructor(readonly
 export class TooBigForFlash { readonly kind = "too-big" as const; constructor(readonly usedBytes: number, readonly overBytes: number) {} }
 ```
 
-tools/bundle/bundle-command.ts: the composition root, and the only file that runs pxt install or writes files.
+tools/bundle/pxt-modules-reader.ts: reads the .ts and .d.ts files each package under pxt_modules lists, as HoistedTypeResolver's library.
+
+```typescript
+export class PxtModulesReader {
+  static read(pxtModulesDir: string): Map<string, string> {} // path to file text
+}
+```
+
+tools/bundle/games-wrapper.ts: reads each page game and wraps them all before BundleCommand writes anything.
+
+```typescript
+export class PageGame { constructor(readonly input: WrapInput, readonly dependencies: Record<string, string>) {} }
+export type GamesWrapping = GamesWrapped | GameRefused
+export class GamesWrapped { readonly kind = "wrapped" as const; constructor(readonly files: Map<string, string>) {} } // path to content, in pxt.json order
+export class GameRefused { readonly kind = "refused" as const; constructor(readonly message: string) {} }
+export class GamesWrapper {
+  constructor(libraryFiles: Map<string, string>) {}
+  static readPage(game: GameConfigEntry, fetchPageFn: (source: PxtArcadePageSource) => Promise<string>): Promise<PageGame> {} // throws on a page with no code fence
+  wrapAll(pages: PageGame[]): GamesWrapping {}
+}
+```
+
+tools/bundle/bundle-command.ts: the composition root, and the only file that runs pxt install or writes files. tools/bundle/cli.ts runs it: `bundle`, or `check-flash <uf2>`.
 
 ```typescript
 export class BundleCommand {
@@ -73,7 +95,7 @@ export class BundleCommand {
 }
 ```
 
-BundleCommand.bundle builds each WrapInput (Bundle, new). A page's comes from PxtGalleryPageReader.read with origin `microsoft/pxt-arcade@<tag>:docs/<page>.md`.
+BundleCommand.bundle builds each WrapInput (Bundle, new). A page's comes from PxtGalleryPageReader.read with origin `microsoft/pxt-arcade@<tag>:docs/<page>.md`. A GitHub game's dependency is named after its repo, as `"make-code-arcade-jumpy-platformer": "github:iparips/make-code-arcade-jumpy-platformer#v1.1.0"`.
 
 ## Menu On The Device
 
@@ -108,5 +130,7 @@ namespace Caterpillar {
     export function start(): void {}
 }
 ```
+
+GameMenu.pickGame registers its handler with miniMenu.Button.A (arcade-mini-menu), not controller.A, and waits for A's release so the game does not see the press. GameLauncher.launch passes the entry's name to scene.systemMenu.addEntry as a function, `() => "QUIT TO MENU"`, in the system menu's upper case, with a 32 by 32 house icon.
 
 src/main.ts holds three statements: HighScoreSlots.keepLastGameScore(), then GameMenu.pickGame(BundledGames.getAll()), then GameLauncher.launch with the pick.
